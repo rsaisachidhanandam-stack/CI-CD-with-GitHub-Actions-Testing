@@ -2,8 +2,8 @@ const express = require('express');
 const router = express.Router();
 
 // Import both middlewares
-const authenticate = require('../middleware/authenticate');
-const authorize = require('../middleware/authorize');
+const authenticate = require('../middlewares/authenticate');
+const authorize = require('../middlewares/authorize');
 
 const Song = require('../models/Song');
 const Playlist = require('../models/Playlist');

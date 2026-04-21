@@ -3,15 +3,21 @@ const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const authRoutes = require('./routes/auth');
 const analyticsRoutes = require('./routes/analytics');
+const songRoutes = require('./routes/songRoutes');
+const apiLimiter = require('./middlewares/rateLimit');
 
 // Config
 dotenv.config();
 const app = express();
 app.use(express.json());
 
+// Application-wide Rate Limiting
+app.use('/api/', apiLimiter);
+
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/analytics', analyticsRoutes);
+app.use('/api/songs', songRoutes);
 
 // Database Connection
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/beathub';
